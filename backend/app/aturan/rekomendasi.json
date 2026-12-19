@@ -1,0 +1,97 @@
+{
+  "status": "DRAF - disusun dari pengetahuan umum makeup, BELUM divalidasi. Wajib dikoreksi oleh MUA (Rintan Erlyn) sebelum dipakai.",
+  "versi": "0.1-draf",
+  "catatan": "Rekomendasi berbasis aturan. Bagian jenis_kulit mengatur persiapan kulit dan produk dasar; bagian bentuk_wajah mengatur penempatan contour, highlight, blush, dan alis. Hasil akhir = gabungan keduanya (3 x 5 = 15 kombinasi) sehingga MUA cukup memeriksa 8 entri.",
+  "jenis_kulit": {
+    "dry": {
+      "nama": "Kering",
+      "persiapan_kulit": [
+        "Bersihkan wajah dengan pembersih lembut (cream/milk cleanser), hindari sabun yang membuat kulit terasa ketarik.",
+        "Gunakan hydrating toner atau essence, lalu pelembap yang cukup kaya.",
+        "Bila ada bagian mengelupas, eksfoliasi ringan sehari sebelumnya, bukan saat hari H.",
+        "Beri jeda beberapa menit agar pelembap meresap sebelum primer."
+      ],
+      "primer": "Primer hydrating atau illuminating.",
+      "foundation": "Foundation dengan hasil akhir dewy atau satin, formula cair/cream; hindari formula matte yang terlalu kering.",
+      "bedak": "Sedikit saja, hanya di area yang perlu (misalnya bawah mata dan sisi hidung), pilih bedak tabur halus.",
+      "setting": "Setting spray yang melembapkan.",
+      "hindari": [
+        "Bedak berlebihan",
+        "Produk matte penuh di seluruh wajah"
+      ]
+    },
+    "normal": {
+      "nama": "Normal",
+      "persiapan_kulit": [
+        "Bersihkan wajah, gunakan toner ringan.",
+        "Pelembap ringan (gel-cream) sesuai kebutuhan.",
+        "Gunakan sunscreen bila acara siang hari."
+      ],
+      "primer": "Primer sesuai hasil akhir yang diinginkan (smoothing untuk pori, illuminating untuk kesan segar).",
+      "foundation": "Hampir semua formula cocok; hasil akhir natural atau satin.",
+      "bedak": "Bedak tipis di T-zone untuk mengunci.",
+      "setting": "Setting spray sesuai durasi acara.",
+      "hindari": [
+        "Lapisan produk yang terlalu tebal"
+      ]
+    },
+    "oily": {
+      "nama": "Berminyak",
+      "persiapan_kulit": [
+        "Bersihkan wajah dengan pembersih gel/foam yang tidak membuat kulit kering.",
+        "Tetap gunakan pelembap ringan berbahan dasar air (oil-free) agar kulit tidak memproduksi minyak berlebih.",
+        "Tepuk T-zone dengan tisu sebelum primer bila sudah muncul minyak."
+      ],
+      "primer": "Primer mattifying atau pore-blurring, terutama di T-zone.",
+      "foundation": "Foundation oil-free dengan hasil akhir matte atau soft-matte dan daya tahan lama.",
+      "bedak": "Baking tipis atau bedak tabur di T-zone; siapkan kertas minyak untuk touch-up.",
+      "setting": "Setting spray oil-control.",
+      "hindari": [
+        "Produk berbasis minyak",
+        "Highlighter berkilau berlebihan di T-zone"
+      ]
+    }
+  },
+  "bentuk_wajah": {
+    "Heart": {
+      "nama": "Hati (heart)",
+      "ciri": "Dahi lebih lebar, dagu meruncing.",
+      "contour": "Tipis di sisi dahi/pelipis untuk menyempitkan dahi, sedikit di ujung dagu.",
+      "highlight": "Tengah dahi, bawah mata, dan sedikit di rahang bawah untuk menyeimbangkan dagu.",
+      "blush": "Di bagian apel pipi, dibaurkan sedikit ke bawah dan ke luar.",
+      "alis": "Lengkung lembut (soft arch), hindari lengkung terlalu tajam."
+    },
+    "Oblong": {
+      "nama": "Panjang (oblong)",
+      "ciri": "Wajah lebih panjang daripada lebar, dahi, pipi, dan rahang hampir sama lebar.",
+      "contour": "Di garis rambut atas dahi dan ujung dagu untuk memendekkan kesan wajah.",
+      "highlight": "Tulang pipi secara horizontal, hindari garis highlight vertikal panjang di hidung.",
+      "blush": "Horizontal dari apel pipi ke arah telinga untuk memberi kesan lebar.",
+      "alis": "Lebih datar/lurus untuk memperlebar kesan wajah."
+    },
+    "Oval": {
+      "nama": "Oval",
+      "ciri": "Proporsi seimbang, sedikit lebih panjang daripada lebar, dagu membulat.",
+      "contour": "Ringan saja di bawah tulang pipi; tidak perlu koreksi besar.",
+      "highlight": "Tulang pipi, batang hidung, cupid's bow, dan tengah dahi.",
+      "blush": "Di apel pipi dibaurkan ke arah pelipis.",
+      "alis": "Lengkung natural mengikuti bentuk alis asli."
+    },
+    "Round": {
+      "nama": "Bulat (round)",
+      "ciri": "Panjang dan lebar wajah hampir sama, garis rahang membulat.",
+      "contour": "Di bawah tulang pipi menuju sudut bibir secara diagonal, dan di sisi rahang untuk memberi dimensi.",
+      "highlight": "Vertikal di tengah dahi, batang hidung, dan dagu untuk memberi kesan lebih panjang.",
+      "blush": "Diagonal dari tulang pipi ke arah pelipis, bukan di bulatan pipi.",
+      "alis": "Lengkung lebih tinggi (high arch) untuk memberi kesan panjang."
+    },
+    "Square": {
+      "nama": "Persegi (square)",
+      "ciri": "Dahi dan rahang sama lebar, garis rahang tegas dan bersudut.",
+      "contour": "Di sudut rahang dan sudut dahi untuk melembutkan sudut.",
+      "highlight": "Tengah dahi, bawah mata, dan dagu.",
+      "blush": "Membulat di apel pipi untuk melembutkan.",
+      "alis": "Lengkung lembut membulat, hindari bentuk terlalu bersudut."
+    }
+  }
+}
