@@ -8,21 +8,37 @@ Sistem menerima foto wajah, lalu memprediksi **jenis kulit** (dry / normal / oil
 kemudian memberi rekomendasi pra-makeup berbasis aturan (rule-based).
 Deteksi jerawat di luar cakupan.
 
-> **Status:** model, praproses, skrip uji, **API backend (FastAPI)**, dan **rekomendasi pra-makeup (draf)** sudah ada.
-> Isi rekomendasi masih draf dan sedang divalidasi MUA. Antarmuka web sedang dikerjakan.
+> **Status:** model, praproses, skrip uji, **API backend (FastAPI)**, **rekomendasi pra-makeup (draf)**, dan
+> **website** (unggah dari galeri atau kamera, hasil berupa rencana rias) sudah ada.
+> Isi rekomendasi masih draf dan sedang divalidasi MUA.
 
 ## Struktur
 
 ```
 backend/app/       main.py (API FastAPI), face.py (deteksi wajah), classifiers.py (pembungkus model),
                    rekomendasi.py (aturan rekomendasi), aturan/rekomendasi.json (isi rekomendasi)
-backend/tests/     uji otomatis API (pytest)
+backend/tests/     uji otomatis API dan penyajian website (pytest)
+frontend/          website: index.html, css/style.css, js/ (api, rencana, hasil, kamera, app)
 backend/scripts/   skrip uji cepat: coba_kulit.py, coba_bentuk.py
 models/            model_jenis_kulit.keras, model_bentuk_wajah.keras, yunet.onnx, konfigurasi_model.json
 notebooks/         catatan lengkap pelatihan (apa adanya, termasuk percobaan yang tidak berhasil)
 docs/              hasil_evaluasi.md (angka, percobaan, keterbatasan),
                    validasi_rekomendasi.md (lembar periksa rekomendasi untuk MUA)
 ```
+
+## Membuka website
+
+Jalankan server (lihat bagian berikutnya), lalu buka **http://localhost:8000**. Website dan API satu alamat,
+tidak perlu Node atau proses build.
+
+- Dua cara mengambil foto: **Pilih dari galeri** atau **Buka kamera** (ada bingkai oval pemandu posisi wajah).
+- Hasil berupa "Rencana rias" berurutan: persiapan kulit dan base (dari jenis kulit), contour, highlight, blush,
+  dan alis (dari bentuk wajah), disertai banner draf, peringatan, dan tingkat keyakinan model.
+- **Kamera hanya bisa dipakai lewat `localhost` atau HTTPS.** Dari ponsel lewat alamat jaringan biasa
+  (misalnya `http://192.168...`) kamera diblokir browser dan muncul pesan penjelasan; unggah dari galeri tetap berfungsi.
+- Website tidak punya login dan tidak menyimpan foto. Mengubah alamat API (bila website dipisah dari API):
+  isi `API_BASE` di `frontend/js/config.js`.
+- Pemandu kamera berupa bingkai tetap; belum ada pemeriksaan otomatis posisi wajah.
 
 ## Mencoba model dari terminal
 
@@ -37,7 +53,7 @@ python backend/scripts/coba_bentuk.py  foto_wajah.jpg
 
 Keluarannya: kotak wajah, label prediksi, tingkat keyakinan, dan probabilitas tiap kelas.
 
-## Menjalankan API
+## Menjalankan API dan website
 
 ```bash
 # dari folder utama repositori (setelah pip install -r requirements.txt)

@@ -32,9 +32,17 @@ let urlFotoKamera = null;
 window.hasilTerakhir = null;
 
 function tampilkanLayar(nama) {
+  let aktif = null;
   document.querySelectorAll("[data-layar]").forEach((s) => {
     s.hidden = s.dataset.layar !== nama;
+    s.tabIndex = -1;
+    if (!s.hidden) aktif = s;
   });
+  // Pindahkan fokus ke layar baru agar pembaca layar dan papan ketik tidak tertinggal di layar lama.
+  if (aktif) {
+    aktif.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
 }
 
 function tampilkanPesanPilih(teks) {
