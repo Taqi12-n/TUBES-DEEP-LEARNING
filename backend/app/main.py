@@ -18,6 +18,7 @@ from PIL import Image
 
 from .classifiers import PengklasifikasiBentuk, PengklasifikasiKulit
 from .face import DetektorWajah, potong_dari_kotak
+from .rekomendasi import Perekomendasi
 
 FOLDER_MODEL = Path(__file__).resolve().parents[2] / "models"
 UKURAN_MAKS_BYTE = 10 * 1024 * 1024          # foto maksimum 10 MB
@@ -37,6 +38,8 @@ async def _siklus(app: FastAPI):
     _state["detektor"] = DetektorWajah(FOLDER_MODEL / "yunet.onnx")
     _state["kulit"] = PengklasifikasiKulit(FOLDER_MODEL)
     _state["bentuk"] = PengklasifikasiBentuk(FOLDER_MODEL)
+    _state["rekomendasi"] = Perekomendasi()
+    _state["rekomendasi"].periksa(_state["kulit"].kelas, _state["bentuk"].kelas)
     yield
     _state.clear()
 
@@ -62,7 +65,7 @@ def kesehatan():
 
 @app.post("/analisis")
 def analisis(file: UploadFile = File(..., description="Foto wajah (JPEG/PNG/WebP, maks 10 MB)")):
-    """Foto wajah -> jenis kulit + bentuk wajah (beserta tingkat keyakinan).
+    """Foto wajah -> jenis kulit + bentuk wajah (beserta tingkat keyakinan) + rekomendasi pra-makeup.
 
     Foto diproses di memori dan TIDAK disimpan.
     """
@@ -113,5 +116,6 @@ def analisis(file: UploadFile = File(..., description="Foto wajah (JPEG/PNG/WebP
         "wajah": {"kotak": kotak, "jumlah_terdeteksi": len(wajah)},
         "jenis_kulit": kulit,
         "bentuk_wajah": bentuk,
+        "rekomendasi": _state["rekomendasi"].rekomendasi(kulit["label"], bentuk["label"]),
         "peringatan": peringatan,
     }

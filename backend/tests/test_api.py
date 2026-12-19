@@ -30,7 +30,7 @@ def _png(arr):
 def test_kesehatan(klien):
     r = klien.get("/kesehatan")
     assert r.status_code == 200
-    assert r.json()["model_termuat"] == ["bentuk", "detektor", "kulit"]
+    assert r.json()["model_termuat"] == ["bentuk", "detektor", "kulit", "rekomendasi"]
 
 
 def test_format_salah(klien):
@@ -59,3 +59,5 @@ def test_foto_wajah(klien):
     assert j["bentuk_wajah"]["label"] in {"Heart", "Oblong", "Oval", "Round", "Square"}
     assert abs(sum(j["jenis_kulit"]["probabilitas"].values()) - 1) < 1e-2
     assert abs(sum(j["bentuk_wajah"]["probabilitas"].values()) - 1) < 1e-2
+    assert j["rekomendasi"]["jenis_kulit"]["label"] == j["jenis_kulit"]["label"]
+    assert j["rekomendasi"]["bentuk_wajah"]["label"] == j["bentuk_wajah"]["label"]
