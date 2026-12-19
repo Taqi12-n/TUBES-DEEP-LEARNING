@@ -4,13 +4,74 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Konsultasi Pra-Makeup</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main>
-    <div class="merek">Konsultasi Pra-Makeup</div>
-    <div class="merek-sub">Rintan Erlyn Make Up Artist, Trenggalek</div>
+    <header>
+      <div class="merek">Konsultasi Pra-Makeup</div>
+      <div class="merek-sub">Rintan Erlyn Make Up Artist, Trenggalek</div>
+    </header>
+
+    <section data-layar="beranda">
+      <h1>Kenali kulit dan bentuk wajahmu sebelum dirias</h1>
+      <p class="redup">Unggah satu foto, lalu lihat jenis makeup dan teknik yang akan disiapkan MUA.</p>
+
+      <div class="area-unggah">
+        <div id="blok-pilih" class="tengah">
+          <strong>Pilih foto wajah</strong>
+          <span class="kecil redup">JPEG, PNG, atau WebP, maksimal 10 MB</span>
+          <button type="button" id="btn-galeri" class="tombol">Pilih dari galeri</button>
+          <button type="button" id="btn-kamera" class="tombol tombol-sekunder" disabled>Buka kamera</button>
+        </div>
+        <div id="blok-pratinjau" class="tengah" hidden>
+          <img id="pratinjau" alt="Pratinjau foto yang dipilih">
+          <button type="button" id="btn-analisis" class="tombol">Analisis foto</button>
+          <button type="button" id="btn-ganti" class="tautan">Pilih foto lain</button>
+        </div>
+        <input type="file" id="input-foto" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+      <p id="pesan-pilih" class="pesan-galat" role="alert" aria-live="polite" hidden></p>
+
+      <div class="kartu">
+        <span class="label">Agar hasil akurat</span>
+        <ul>
+          <li>Wajah menghadap depan, cahaya cukup</li>
+          <li>Tanpa makeup (bare face)</li>
+          <li>Seluruh wajah terlihat, dari dahi sampai dagu</li>
+          <li>Tidak tertutup tangan atau rambut</li>
+        </ul>
+      </div>
+      <p class="kecil redup">Foto diproses sementara dan tidak disimpan.</p>
+    </section>
+
+    <section data-layar="memproses" hidden>
+      <div class="kartu tengah" role="status" aria-live="polite">
+        <strong>Sedang menganalisis, mohon tunggu</strong>
+        <span class="kecil redup">Proses ini membutuhkan beberapa detik.</span>
+      </div>
+    </section>
+
+    <section data-layar="hasil" hidden>
+      <div class="kartu">
+        <strong>Hasil analisis</strong>
+        <span class="redup">Tampilan hasil menyusul pada langkah berikutnya.</span>
+      </div>
+      <button type="button" class="tautan" data-aksi="ulang">Coba foto lain</button>
+    </section>
+
+    <section data-layar="galat" hidden>
+      <div class="kartu">
+        <strong>Foto belum bisa dianalisis</strong>
+        <p id="pesan-galat" class="pesan-galat" role="alert" aria-live="polite"></p>
+      </div>
+      <button type="button" class="tombol" data-aksi="ulang">Coba foto lain</button>
+    </section>
   </main>
+
   <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

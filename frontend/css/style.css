@@ -4,7 +4,10 @@
   --teks: #2A2230;
   --redup: #5E5566;
   --garis: #E6DDE2;
+  --galat-latar: #FDE8E8;
+  --galat-teks: #8A1C1C;
 }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--latar);
@@ -18,6 +21,66 @@ main {
   margin: 0 auto;
   padding: 20px 16px 28px;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
+section { display: flex; flex-direction: column; gap: 16px; }
+h1 { margin: 8px 0 0; font-size: 28px; line-height: 1.2; font-weight: 800; }
+p { margin: 0; }
 .merek { font-weight: 800; font-size: 17px; color: var(--aksen); }
 .merek-sub { font-size: 13px; color: var(--redup); }
+.redup { color: var(--redup); }
+.kecil { font-size: 13px; }
+.tengah { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--redup); }
+.kartu {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.kartu ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.area-unggah {
+  background: #fff;
+  border: 2px dashed var(--aksen);
+  border-radius: 16px;
+  padding: 24px 16px;
+}
+.area-unggah img { max-width: 100%; max-height: 280px; border-radius: 12px; object-fit: contain; }
+.tombol {
+  background: var(--aksen);
+  color: #fff;
+  border: 2px solid var(--aksen);
+  border-radius: 12px;
+  padding: 12px 20px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tombol-sekunder { background: #fff; color: var(--aksen); }
+.tombol:disabled { opacity: .5; cursor: not-allowed; }
+.tautan {
+  background: none;
+  border: 0;
+  padding: 10px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--aksen);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.pesan-galat {
+  background: var(--galat-latar);
+  color: var(--galat-teks);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.kartu .pesan-galat { margin: 0; }
+button:focus-visible, .tautan:focus-visible { outline: 3px solid var(--teks); outline-offset: 2px; }
