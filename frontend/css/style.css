@@ -1,0 +1,23 @@
+:root {
+  --aksen: #A63D6B;
+  --latar: #F6F3F5;
+  --teks: #2A2230;
+  --redup: #5E5566;
+  --garis: #E6DDE2;
+}
+body {
+  margin: 0;
+  background: var(--latar);
+  color: var(--teks);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+  box-sizing: border-box;
+}
+.merek { font-weight: 800; font-size: 17px; color: var(--aksen); }
+.merek-sub { font-size: 13px; color: var(--redup); }

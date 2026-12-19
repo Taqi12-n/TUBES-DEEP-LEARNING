@@ -14,6 +14,7 @@ import cv2
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
 from .classifiers import PengklasifikasiBentuk, PengklasifikasiKulit
@@ -21,6 +22,7 @@ from .face import DetektorWajah, potong_dari_kotak
 from .rekomendasi import Perekomendasi
 
 FOLDER_MODEL = Path(__file__).resolve().parents[2] / "models"
+FOLDER_FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 UKURAN_MAKS_BYTE = 10 * 1024 * 1024          # foto maksimum 10 MB
 PIKSEL_MAKS = 40_000_000                     # tolak foto yang terlalu besar (40 megapiksel)
 JENIS_DIIZINKAN = {"image/jpeg", "image/png", "image/webp"}
@@ -119,3 +121,7 @@ def analisis(file: UploadFile = File(..., description="Foto wajah (JPEG/PNG/WebP
         "rekomendasi": _state["rekomendasi"].rekomendasi(kulit["label"], bentuk["label"]),
         "peringatan": peringatan,
     }
+
+
+# Website (frontend). Dipasang PALING AKHIR agar rute API di atas tetap didahulukan.
+app.mount("/", StaticFiles(directory=FOLDER_FRONTEND, html=True), name="frontend")
