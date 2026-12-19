@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
+# dataset TIDAK diunggah (lihat README untuk tautan sumbernya)
+data/
+dataset/
+uploads/

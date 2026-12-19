@@ -1,0 +1,25 @@
+{
+  "kulit": {
+    "file": "model_jenis_kulit.keras",
+    "kelas": [
+      "dry",
+      "normal",
+      "oily"
+    ],
+    "input": 224,
+    "praproses": "potong wajah (margin 25%), resize langsung ke 224x224, warna RGB, nilai 0-255 (JANGAN dibagi 255)"
+  },
+  "bentuk": {
+    "file": "model_bentuk_wajah.keras",
+    "kelas": [
+      "Heart",
+      "Oblong",
+      "Oval",
+      "Round",
+      "Square"
+    ],
+    "input": 224,
+    "praproses": "potong wajah (margin 25%, sisi terpanjang maks 512), resize_with_pad ke 224x224 (jaga proporsi), warna RGB, nilai 0-255 (JANGAN dibagi 255)"
+  },
+  "detektor_wajah": "yunet.onnx lewat cv2.FaceDetectorYN (score_threshold 0.5, nms 0.3), cadangan Haar cascade; ambil wajah terbesar"
+}
