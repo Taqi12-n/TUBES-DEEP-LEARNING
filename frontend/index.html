@@ -23,7 +23,7 @@
           <strong>Pilih foto wajah</strong>
           <span class="kecil redup">JPEG, PNG, atau WebP, maksimal 10 MB</span>
           <button type="button" id="btn-galeri" class="tombol">Pilih dari galeri</button>
-          <button type="button" id="btn-kamera" class="tombol tombol-sekunder" disabled>Buka kamera</button>
+          <button type="button" id="btn-kamera" class="tombol tombol-sekunder">Buka kamera</button>
         </div>
         <div id="blok-pratinjau" class="tengah" hidden>
           <img id="pratinjau" alt="Pratinjau foto yang dipilih">
@@ -44,6 +44,23 @@
         </ul>
       </div>
       <p class="kecil redup">Foto diproses sementara dan tidak disimpan.</p>
+    </section>
+
+    <section data-layar="kamera" hidden>
+      <div id="blok-live" class="kamera-blok">
+        <div class="panggung">
+          <video id="video" class="cermin" playsinline muted autoplay></video>
+          <div class="bingkai-oval" aria-hidden="true"></div>
+        </div>
+        <p class="tengah redup">Posisikan wajah di dalam bingkai, hadap depan, cahaya cukup.</p>
+        <button type="button" id="btn-ambil" class="tombol">Ambil foto</button>
+        <button type="button" id="btn-batal-kamera" class="tautan">Batal</button>
+      </div>
+      <div id="blok-hasil-foto" class="kamera-blok" hidden>
+        <img id="foto-kamera" class="foto-kamera" alt="Foto dari kamera">
+        <button type="button" id="btn-pakai" class="tombol">Pakai foto ini</button>
+        <button type="button" id="btn-ulangi" class="tautan">Ulangi</button>
+      </div>
     </section>
 
     <section data-layar="memproses" hidden>
@@ -71,6 +88,7 @@
   <script src="js/api.js"></script>
   <script src="js/rencana.js"></script>
   <script src="js/hasil.js"></script>
+  <script src="js/kamera.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

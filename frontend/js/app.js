@@ -12,11 +12,23 @@ const el = {
   pratinjau: document.getElementById("pratinjau"),
   pesanPilih: document.getElementById("pesan-pilih"),
   pesanGalat: document.getElementById("pesan-galat"),
+  btnKamera: document.getElementById("btn-kamera"),
+  video: document.getElementById("video"),
+  blokLive: document.getElementById("blok-live"),
+  blokHasilFoto: document.getElementById("blok-hasil-foto"),
+  fotoKamera: document.getElementById("foto-kamera"),
+  btnAmbil: document.getElementById("btn-ambil"),
+  btnBatalKamera: document.getElementById("btn-batal-kamera"),
+  btnPakai: document.getElementById("btn-pakai"),
+  btnUlangi: document.getElementById("btn-ulangi"),
 };
 
 let fotoTerpilih = null;
 let urlPratinjau = null;
 let sedangKirim = false;
+let streamAktif = null;
+let blobKamera = null;
+let urlFotoKamera = null;
 window.hasilTerakhir = null;
 
 function tampilkanLayar(nama) {
@@ -47,7 +59,46 @@ function aturFoto(foto) {
   el.blokPratinjau.hidden = !foto;
 }
 
+function matikanKamera() {
+  hentikanKamera(streamAktif);
+  streamAktif = null;
+  el.video.srcObject = null;
+}
+
+function lepasFotoKamera() {
+  if (urlFotoKamera) URL.revokeObjectURL(urlFotoKamera);
+  urlFotoKamera = null;
+  blobKamera = null;
+  el.fotoKamera.removeAttribute("src");
+}
+
+function tampilkanBlokKamera(live) {
+  el.blokLive.hidden = !live;
+  el.blokHasilFoto.hidden = live;
+}
+
+async function nyalakanKamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    tampilkanPesanPilih("Kamera hanya bisa dipakai lewat localhost atau HTTPS. Pilih foto dari galeri.");
+    return false;
+  }
+  try {
+    streamAktif = await bukaKamera(el.video);
+  } catch (e) {
+    streamAktif = null;
+    tampilkanPesanPilih(pesanGalatKamera(e));
+    return false;
+  }
+  tampilkanPesanPilih("");
+  lepasFotoKamera();
+  tampilkanBlokKamera(true);
+  tampilkanLayar("kamera");
+  return true;
+}
+
 function ulang() {
+  matikanKamera();
+  lepasFotoKamera();
   aturFoto(null);
   el.input.value = "";
   tampilkanPesanPilih("");
@@ -73,7 +124,7 @@ el.input.addEventListener("change", () => {
   aturFoto(foto);
 });
 
-el.btnAnalisis.addEventListener("click", async () => {
+async function mulaiAnalisis() {
   if (sedangKirim || !fotoTerpilih) return;
   sedangKirim = true;
   el.btnAnalisis.disabled = true;
@@ -91,6 +142,42 @@ el.btnAnalisis.addEventListener("click", async () => {
     sedangKirim = false;
     el.btnAnalisis.disabled = false;
   }
-});
+}
+
+el.btnAnalisis.addEventListener("click", mulaiAnalisis);
 
 document.querySelectorAll('[data-aksi="ulang"]').forEach((b) => b.addEventListener("click", ulang));
+
+el.btnKamera.addEventListener("click", nyalakanKamera);
+
+el.btnAmbil.addEventListener("click", async () => {
+  try {
+    blobKamera = await ambilFoto(el.video);
+  } catch (e) {
+    matikanKamera();
+    tampilkanLayar("beranda");
+    tampilkanPesanPilih(e.message);
+    return;
+  }
+  matikanKamera();
+  urlFotoKamera = URL.createObjectURL(blobKamera);
+  el.fotoKamera.src = urlFotoKamera;
+  tampilkanBlokKamera(false);
+});
+
+el.btnUlangi.addEventListener("click", async () => {
+  lepasFotoKamera();
+  if (!(await nyalakanKamera())) tampilkanLayar("beranda");
+});
+
+el.btnBatalKamera.addEventListener("click", ulang);
+
+el.btnPakai.addEventListener("click", () => {
+  if (!blobKamera) return;
+  const file = new File([blobKamera], "kamera.jpg", { type: "image/jpeg" });
+  lepasFotoKamera();
+  aturFoto(file);
+  mulaiAnalisis();
+});
+
+window.addEventListener("pagehide", matikanKamera);
