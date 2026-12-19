@@ -69,15 +69,19 @@
 
     <section data-layar="kamera" hidden>
       <div id="blok-live" class="kamera-blok">
+        <h2 class="judul2"><span class="tipis">Pas di dalam</span> <span class="tebal">cermin</span></h2>
         <div class="panggung">
-          <video id="video" class="cermin" playsinline muted autoplay></video>
-          <div class="bingkai-oval" aria-hidden="true"></div>
+          <div class="kaca">
+            <video id="video" class="cermin" playsinline muted autoplay></video>
+            <div class="bingkai-oval" aria-hidden="true"></div>
+          </div>
         </div>
-        <p class="tengah redup">Posisikan wajah di dalam bingkai, hadap depan, cahaya cukup.</p>
+        <p class="tengah">Posisikan wajah di dalam bingkai, hadap depan, cahaya cukup.</p>
         <button type="button" id="btn-ambil" class="tombol">Ambil foto</button>
         <button type="button" id="btn-batal-kamera" class="tautan">Batal</button>
       </div>
       <div id="blok-hasil-foto" class="kamera-blok" hidden>
+        <h2 class="judul2"><span class="tipis">Foto sudah</span> <span class="tebal">siap?</span></h2>
         <img id="foto-kamera" class="foto-kamera" alt="Foto dari kamera">
         <button type="button" id="btn-pakai" class="tombol">Pakai foto ini</button>
         <button type="button" id="btn-ulangi" class="tautan">Ulangi</button>
