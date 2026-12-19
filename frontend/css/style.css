@@ -84,3 +84,37 @@ p { margin: 0; }
 }
 .kartu .pesan-galat { margin: 0; }
 button:focus-visible, .tautan:focus-visible { outline: 3px solid var(--teks); outline-offset: 2px; }
+
+/* Halaman hasil */
+.hasil { display: flex; flex-direction: column; gap: 16px; }
+.foto-hasil { position: relative; border-radius: 16px; overflow: hidden; background: var(--garis); line-height: 0; }
+.foto-hasil img { width: 100%; height: auto; max-height: 360px; object-fit: contain; display: block; }
+.kotak-wajah { position: absolute; border: 2px solid var(--aksen); border-radius: 8px; box-sizing: border-box; pointer-events: none; }
+.ringkasan-baris { display: flex; gap: 12px; }
+.ringkasan {
+  flex: 1; min-width: 0; background: #fff; border: 1px solid var(--garis); border-radius: 16px;
+  padding: 12px; display: flex; flex-direction: column; gap: 2px;
+}
+.ringkasan-nama { font-size: 22px; font-weight: 800; overflow-wrap: anywhere; }
+.kurang-yakin { color: #7A4B00; font-weight: 600; }
+.banner-draf { background: #FFF1D6; color: #5A3E00; border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+.peringatan {
+  margin: 0; padding: 10px 12px 10px 28px; border-radius: 12px; font-size: 14px;
+  background: var(--galat-latar); color: var(--galat-teks); display: flex; flex-direction: column; gap: 4px;
+}
+.judul-kartu { font-size: 17px; font-weight: 800; }
+.langkah { display: flex; gap: 12px; }
+.langkah-no {
+  flex: none; width: 28px; height: 28px; border-radius: 14px; background: var(--aksen); color: #fff;
+  font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+.langkah-isi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.langkah-kepala { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.langkah-isi ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.tag-asal { flex: none; font-size: 12px; color: var(--aksen); background: #F3E3EA; border-radius: 8px; padding: 0 8px; white-space: nowrap; }
+.bar-baris { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.bar-nama { width: 72px; flex: none; }
+.bar-jalur { flex: 1; height: 8px; border-radius: 4px; background: #F0E8EC; }
+.bar-isi { height: 8px; border-radius: 4px; background: #B9A3AE; }
+.bar-isi.utama { background: var(--aksen); }
+.bar-angka { width: 40px; text-align: right; flex: none; }

@@ -80,6 +80,7 @@ el.btnAnalisis.addEventListener("click", async () => {
   tampilkanLayar("memproses");
   try {
     window.hasilTerakhir = await analisis(fotoTerpilih);
+    renderHasil(window.hasilTerakhir, urlPratinjau);
     tampilkanLayar("hasil");
   } catch (e) {
     el.pesanGalat.textContent = e instanceof GalatAPI
