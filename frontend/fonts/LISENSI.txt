@@ -1,0 +1,7 @@
+Font di folder ini dipakai langsung dari folder lokal supaya website tetap tampil tanpa internet.
+
+- Unbounded (Unbounded Project Authors), SIL Open Font License 1.1
+- Manrope (The Manrope Project Authors), SIL Open Font License 1.1
+
+Teks lengkap lisensi: https://openfontlicense.org
+Sumber: https://fonts.google.com/specimen/Unbounded dan https://fonts.google.com/specimen/Manrope

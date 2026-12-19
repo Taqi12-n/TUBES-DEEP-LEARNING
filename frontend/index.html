@@ -5,26 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Konsultasi Pra-Makeup</title>
   <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <svg class="defs-svg" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+      <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9CC2"/><stop offset=".45" stop-color="#F0508A"/><stop offset="1" stop-color="#CC2B71"/></linearGradient>
+      <linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2DA"/><stop offset=".5" stop-color="#FF7AAE"/><stop offset="1" stop-color="#F0508A"/></linearGradient>
+      <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C9C9C9"/><stop offset=".78" stop-color="#8F8F8F"/><stop offset="1" stop-color="#D8D8D8"/></linearGradient>
+      <filter id="bayang" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#C42369" flood-opacity=".4"/></filter>
+      <filter id="bayangabu" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000" flood-opacity=".28"/></filter>
+    </defs></svg>
   <main>
     <noscript><p class="pesan-galat">Website ini membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</p></noscript>
-    <header>
-      <div class="merek">Konsultasi Pra-Makeup</div>
-      <div class="merek-sub">Rintan Erlyn Make Up Artist, Trenggalek</div>
+    <header class="kepala">
+      <span><strong>Rintan Erlyn</strong><br>Make Up Artist</span>
+      <span class="kanan"><strong>Trenggalek</strong><br>Jawa Timur</span>
     </header>
 
     <section data-layar="beranda">
-      <h1>Kenali kulit dan bentuk wajahmu sebelum dirias</h1>
-      <p class="redup">Unggah satu foto, lalu lihat jenis makeup dan teknik yang akan disiapkan MUA.</p>
+      <h1 class="hero" aria-label="Kenali kulit dan bentuk wajahmu sebelum dirias">
+        <span class="hero-tipis" aria-hidden="true">kenali</span>
+        <svg class="hero-gembung" viewBox="0 0 350 120" aria-hidden="true" focusable="false">
+          <clipPath id="klip-wajah"><text x="175" y="88.8" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="60" letter-spacing="2" >WAJAH</text></clipPath>
+          <g filter="url(#bayang)"><text x="175" y="88.8" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="60" letter-spacing="2" fill="#7A0F3E" stroke="#7A0F3E" stroke-width="14.4" stroke-linejoin="round">WAJAH</text><text x="175" y="88.8" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="60" letter-spacing="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round">WAJAH</text><text x="175" y="88.8" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="60" letter-spacing="2" fill="url(#gh)" stroke="url(#gh)" stroke-width="4.2" stroke-linejoin="round">WAJAH</text></g>
+          <g clip-path="url(#klip-wajah)"><ellipse cx="105" cy="36" rx="157.5" ry="10.8" fill="#fff" opacity=".6"/><ellipse cx="273" cy="40.8" rx="70" ry="7.2" fill="#fff" opacity=".35"/></g>
+        </svg>
+        <span class="hero-pil" aria-hidden="true">kulit + bentuk wajah</span>
+      </h1>
+      <p class="pengantar">Berkaca sebentar. Dalam beberapa detik kamu tahu <strong>jenis kulit</strong> dan <strong>bentuk wajahmu</strong>, dan apa yang akan disiapkan MUA.</p>
+      <div class="pita"><svg class="bintang" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#bayangabu)"><path d="M50 6C54 36 64 46 94 50C64 54 54 64 50 94C46 64 36 54 6 50C36 46 46 36 50 6Z" fill="url(#gs)"/><path d="M50 14C52 34 58 42 72 46C58 44 52 38 50 14Z" fill="#fff" opacity=".75"/></g></svg><p>Cukup satu foto. Sisanya biar cermin yang bicara.</p></div>
 
       <div class="area-unggah">
         <div id="blok-pilih" class="tengah">
-          <strong>Pilih foto wajah</strong>
+          <svg class="cermin-hias" viewBox="0 0 284 360" aria-hidden="true" focusable="false">
+          <g filter="url(#bayang)"><ellipse cx="142" cy="176" rx="120" ry="154" fill="#F4F4F4" stroke="#B31B5E" stroke-width="30"/><ellipse cx="142" cy="176" rx="120" ry="154" fill="#F4F4F4" stroke="url(#gp)" stroke-width="24"/></g>
+          <ellipse cx="142" cy="176" rx="108" ry="142" fill="none" stroke="#7A0F3E" stroke-opacity=".22" stroke-width="3"/>
+          <path d="M26 166A120 154 0 0 1 100 25" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+          <g fill="none" stroke="#8A8A8A" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 7"><ellipse cx="142" cy="158" rx="45.4" ry="61.2"/><path d="M73.8 273.2C85.2 226.4 119.3 222.8 142 222.8C164.7 222.8 198.8 226.4 210.2 273.2"/></g>
+        </svg>
+          <button type="button" id="btn-kamera" class="tombol">Buka kamera</button>
+          <button type="button" id="btn-galeri" class="tautan">atau pilih foto dari galeri</button>
           <span class="kecil redup">JPEG, PNG, atau WebP, maksimal 10 MB</span>
-          <button type="button" id="btn-galeri" class="tombol">Pilih dari galeri</button>
-          <button type="button" id="btn-kamera" class="tombol tombol-sekunder">Buka kamera</button>
         </div>
         <div id="blok-pratinjau" class="tengah" hidden>
           <img id="pratinjau" alt="Pratinjau foto yang dipilih">
@@ -35,15 +57,13 @@
       </div>
       <p id="pesan-pilih" class="pesan-galat" role="alert" aria-live="polite" hidden></p>
 
-      <div class="kartu">
-        <span class="label">Agar hasil akurat</span>
-        <ul>
-          <li>Wajah menghadap depan, cahaya cukup</li>
-          <li>Tanpa makeup (bare face)</li>
-          <li>Seluruh wajah terlihat, dari dahi sampai dagu</li>
-          <li>Tidak tertutup tangan atau rambut</li>
-        </ul>
-      </div>
+      <h2 class="judul2"><span class="tipis">Agar hasilnya</span> <span class="tebal">tepat</span></h2>
+      <ul class="kotak-pink">
+        <li>Wajah menghadap depan, cahaya cukup</li>
+        <li>Tanpa makeup (bare face)</li>
+        <li>Seluruh wajah terlihat, dari dahi sampai dagu</li>
+        <li>Tidak tertutup tangan atau rambut</li>
+      </ul>
       <p class="kecil redup">Foto diproses sementara dan tidak disimpan.</p>
     </section>
 
