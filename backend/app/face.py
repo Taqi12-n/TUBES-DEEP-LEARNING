@@ -22,38 +22,45 @@ class DetektorWajah:
 
     def cari(self, bgr):
         """Kembalikan kotak wajah terbesar (x, y, w, h) atau None."""
+        semua = self.semua(bgr)
+        return semua[0] if semua else None
+
+    def semua(self, bgr):
+        """Semua kotak wajah (x, y, w, h), diurutkan dari yang terbesar."""
         t, l = bgr.shape[:2]
         skala = 640 / max(t, l) if max(t, l) > 640 else 1.0
         kecil = cv2.resize(bgr, (int(l * skala), int(t * skala))) if skala < 1 else bgr
         self._yunet.setInputSize((kecil.shape[1], kecil.shape[0]))
         _, hasil = self._yunet.detect(kecil)
         if hasil is not None and len(hasil) > 0:
-            x, y, w, h = max(hasil[:, :4], key=lambda b: b[2] * b[3])
-            return [int(v / skala) for v in (x, y, w, h)]
+            urut = sorted(hasil[:, :4], key=lambda b: b[2] * b[3], reverse=True)
+            return [[int(v / skala) for v in b] for b in urut]
         if self._haar is None:
-            return None
+            return []
         abu = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
         hasil = self._haar.detectMultiScale(abu, 1.1, 4, minSize=(60, 60))
-        if len(hasil) > 0:
-            x, y, w, h = max(hasil, key=lambda b: b[2] * b[3])
-            return [int(x), int(y), int(w), int(h)]
-        return None
+        urut = sorted(hasil, key=lambda b: b[2] * b[3], reverse=True)
+        return [[int(v) for v in b] for b in urut]
 
     def potong(self, bgr, margin: float = 0.25, sisi_maks: int | None = None):
-        """Potong wajah + margin. Kembalikan (potongan_bgr, kotak) atau (None, None)."""
+        """Potong wajah terbesar + margin. Kembalikan (potongan_bgr, kotak) atau (None, None)."""
         kotak = self.cari(bgr)
         if kotak is None:
             return None, None
-        x, y, w, h = kotak
-        mx, my = int(w * margin), int(h * margin)
-        x0, y0 = max(x - mx, 0), max(y - my, 0)
-        x1, y1 = min(x + w + mx, bgr.shape[1]), min(y + h + my, bgr.shape[0])
-        if x1 <= x0 or y1 <= y0:
-            return None, None
-        potongan = bgr[y0:y1, x0:x1]
-        if sisi_maks:
-            s = sisi_maks / max(potongan.shape[:2])
-            if s < 1:
-                potongan = cv2.resize(potongan, None, fx=s, fy=s,
-                                      interpolation=cv2.INTER_AREA)
-        return potongan, [x0, y0, x1 - x0, y1 - y0]
+        return potong_dari_kotak(bgr, kotak, margin, sisi_maks)
+
+
+def potong_dari_kotak(bgr, kotak, margin: float = 0.25, sisi_maks: int | None = None):
+    """Potong foto di sekitar kotak wajah + margin (aturan sama dengan pelatihan)."""
+    x, y, w, h = kotak
+    mx, my = int(w * margin), int(h * margin)
+    x0, y0 = max(x - mx, 0), max(y - my, 0)
+    x1, y1 = min(x + w + mx, bgr.shape[1]), min(y + h + my, bgr.shape[0])
+    if x1 <= x0 or y1 <= y0:
+        return None, None
+    potongan = bgr[y0:y1, x0:x1]
+    if sisi_maks:
+        s = sisi_maks / max(potongan.shape[:2])
+        if s < 1:
+            potongan = cv2.resize(potongan, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    return potongan, [x0, y0, x1 - x0, y1 - y0]
