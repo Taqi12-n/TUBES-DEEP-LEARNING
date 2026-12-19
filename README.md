@@ -5,20 +5,23 @@ Studi kasus: **Rintan Erlyn Make Up Artist** (Trenggalek, Jawa Timur).
 
 Sistem menerima foto wajah, lalu memprediksi **jenis kulit** (dry / normal / oily) dan
 **bentuk wajah** (heart / oblong / oval / round / square) memakai dua model EfficientNet-B0,
-kemudian (tahap berikutnya) memberi rekomendasi pra-makeup berbasis aturan (rule-based).
+kemudian memberi rekomendasi pra-makeup berbasis aturan (rule-based).
 Deteksi jerawat di luar cakupan.
 
-> **Status:** model, praproses, skrip uji, dan **API backend (FastAPI)** sudah ada. Rekomendasi pra-makeup dan antarmuka web sedang dikerjakan.
+> **Status:** model, praproses, skrip uji, **API backend (FastAPI)**, dan **rekomendasi pra-makeup (draf)** sudah ada.
+> Isi rekomendasi masih draf dan sedang divalidasi MUA. Antarmuka web sedang dikerjakan.
 
 ## Struktur
 
 ```
-backend/app/       main.py (API FastAPI), face.py (deteksi wajah), classifiers.py (pembungkus model)
+backend/app/       main.py (API FastAPI), face.py (deteksi wajah), classifiers.py (pembungkus model),
+                   rekomendasi.py (aturan rekomendasi), aturan/rekomendasi.json (isi rekomendasi)
 backend/tests/     uji otomatis API (pytest)
 backend/scripts/   skrip uji cepat: coba_kulit.py, coba_bentuk.py
 models/            model_jenis_kulit.keras, model_bentuk_wajah.keras, yunet.onnx, konfigurasi_model.json
 notebooks/         catatan lengkap pelatihan (apa adanya, termasuk percobaan yang tidak berhasil)
-docs/              hasil_evaluasi.md (angka, percobaan, keterbatasan)
+docs/              hasil_evaluasi.md (angka, percobaan, keterbatasan),
+                   validasi_rekomendasi.md (lembar periksa rekomendasi untuk MUA)
 ```
 
 ## Mencoba model dari terminal
@@ -53,7 +56,7 @@ curl -F "file=@foto_wajah.jpg" http://localhost:8000/analisis
 
 Keluaran: kotak wajah, jenis kulit, bentuk wajah (masing-masing dengan keyakinan dan probabilitas semua kelas),
 penanda `kurang_yakin` (keyakinan < 0,5; ambang ini **pilihan desain**, bukan hasil kalibrasi; ubah lewat variabel
-lingkungan `AMBANG_KEYAKINAN`), dan daftar `peringatan` (wajah kecil, terpotong, lebih dari satu wajah, keyakinan rendah).
+lingkungan `AMBANG_KEYAKINAN`), `rekomendasi` pra-makeup, dan daftar `peringatan` (wajah kecil, terpotong, lebih dari satu wajah, keyakinan rendah).
 
 Foto diproses di memori dan **tidak disimpan**.
 
@@ -71,6 +74,19 @@ FOTO_UJI=foto_wajah.jpg pytest backend/tests -q
 
 Catatan: keyakinan tinggi tidak menjamin hasil benar. Model dilatih pada foto wajah utuh menghadap depan;
 foto close-up, wajah tertutup tangan, atau terpotong dapat memberi hasil yakin tetapi keliru.
+
+## Rekomendasi pra-makeup (draf)
+
+Rekomendasi disusun berbasis aturan di `backend/app/aturan/rekomendasi.json`:
+
+- **Jenis kulit** (3 entri) menentukan persiapan kulit, primer, foundation, bedak, dan setting spray.
+- **Bentuk wajah** (5 entri) menentukan penempatan contour, highlight, blush, dan bentuk alis.
+- Hasil akhir adalah gabungan keduanya (3 × 5 = 15 kombinasi), sehingga MUA cukup memeriksa 8 entri.
+
+Isi saat ini adalah **draf** dari pengetahuan umum makeup dan **belum divalidasi**. Lembar periksanya untuk
+MUA ada di [docs/validasi_rekomendasi.md](docs/validasi_rekomendasi.md). Setelah dikoreksi, cukup ubah file JSON
+(tanpa mengubah kode) lalu naikkan `versi`. Saat server dinyalakan, sistem mengecek bahwa setiap kelas model
+punya aturan.
 
 ## Hasil singkat
 
