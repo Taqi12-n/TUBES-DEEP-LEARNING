@@ -166,6 +166,12 @@ button:focus-visible, .tautan:focus-visible { outline: 3px solid var(--tinta); o
 .bingkai-oval { position: absolute; left: 50%; top: 50%; width: 64%; aspect-ratio: 3 / 4; transform: translate(-50%, -50%); border: 3px dashed #fff; border-radius: 50%; box-sizing: border-box; box-shadow: 0 0 0 999px rgba(0, 0, 0, .35); }
 .foto-kamera { width: 100%; border: 6px solid var(--pink); border-radius: 28px; box-sizing: border-box; display: block; box-shadow: 0 14px 20px -10px rgba(196, 35, 105, .55); }
 
+/* Layar tunggu dan galat */
+.kartu-tunggu { padding: 28px 16px; gap: 14px; }
+.bintang-denyut { width: 72px; height: 72px; animation: denyut 1.6s ease-in-out infinite; }
+@keyframes denyut { 0%, 100% { transform: scale(.88) rotate(0deg); } 50% { transform: scale(1.08) rotate(20deg); } }
+.kartu-galat .judul2 { font-size: 20px; }
+
 /* Fokus dipindahkan lewat skrip ke layar aktif; tidak perlu garis luar di wadahnya */
 [data-layar]:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {

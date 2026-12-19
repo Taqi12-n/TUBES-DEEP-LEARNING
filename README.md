@@ -31,9 +31,12 @@ docs/              hasil_evaluasi.md (angka, percobaan, keterbatasan),
 Jalankan server (lihat bagian berikutnya), lalu buka **http://localhost:8000**. Website dan API satu alamat,
 tidak perlu Node atau proses build.
 
-- Dua cara mengambil foto: **Pilih dari galeri** atau **Buka kamera** (ada bingkai oval pemandu posisi wajah).
+- Dua cara mengambil foto: **Buka kamera** (video tampil di dalam cermin pink dengan bingkai oval pemandu posisi wajah) atau **pilih foto dari galeri**.
 - Hasil berupa "Rencana rias" berurutan: persiapan kulit dan base (dari jenis kulit), contour, highlight, blush,
   dan alis (dari bentuk wajah), disertai banner draf, peringatan, dan tingkat keyakinan model.
+  Ada juga peta rias polos (tanpa warna kulit) sesuai bentuk wajah: highlight krem keemasan, contour cokelat, blush pink.
+- Tampilan bergaya pink-hitam-putih. Font Unbounded dan Manrope disimpan di `frontend/fonts/` (lisensi OFL),
+  jadi website tetap tampil tanpa internet.
 - **Kamera hanya bisa dipakai lewat `localhost` atau HTTPS.** Dari ponsel lewat alamat jaringan biasa
   (misalnya `http://192.168...`) kamera diblokir browser dan muncul pesan penjelasan; unggah dari galeri tetap berfungsi.
 - Website tidak punya login dan tidak menyimpan foto. Mengubah alamat API (bila website dipisah dari API):

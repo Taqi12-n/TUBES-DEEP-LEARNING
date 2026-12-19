@@ -89,7 +89,8 @@
     </section>
 
     <section data-layar="memproses" hidden>
-      <div class="kartu tengah" role="status" aria-live="polite">
+      <div class="kartu tengah kartu-tunggu" role="status" aria-live="polite">
+        <svg class="bintang bintang-denyut" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#bayangabu)"><path d="M50 6C54 36 64 46 94 50C64 54 54 64 50 94C46 64 36 54 6 50C36 46 46 36 50 6Z" fill="url(#gs)"/><path d="M50 14C52 34 58 42 72 46C58 44 52 38 50 14Z" fill="#fff" opacity=".75"/></g></svg>
         <strong>Sedang menganalisis, mohon tunggu</strong>
         <span class="kecil redup">Proses ini membutuhkan beberapa detik.</span>
       </div>
@@ -101,8 +102,8 @@
     </section>
 
     <section data-layar="galat" hidden>
-      <div class="kartu">
-        <strong>Foto belum bisa dianalisis</strong>
+      <div class="kartu kartu-galat">
+        <h2 class="judul2"><span class="tipis">Foto belum</span> <span class="tebal">bisa dianalisis</span></h2>
         <p id="pesan-galat" class="pesan-galat" role="alert" aria-live="polite"></p>
       </div>
       <button type="button" class="tombol" data-aksi="ulang">Coba foto lain</button>
